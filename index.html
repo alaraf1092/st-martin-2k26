@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A1F33" />
+    <meta name="description" content="8 Friends. One Island. Endless Memories. Group tour money, plans and memories for ST. MARTIN '26." />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="St. Martin '26" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icons/icon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <title>ST. MARTIN '26</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('stm-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) { document.documentElement.classList.add('dark'); }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="splash" style="position:fixed;inset:0;display:grid;place-items:center;background:#0A1F33;color:#D8F5F1;font-family:system-ui,sans-serif">
+        <div style="text-align:center">
+          <img src="%BASE_URL%icons/icon.svg" width="88" height="88" alt="" style="border-radius:24px" />
+          <p style="margin-top:16px;letter-spacing:.02em;font-weight:700">ST. MARTIN '26</p>
+        </div>
+      </div>
+    </div>
+    <noscript>ST. MARTIN '26 needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

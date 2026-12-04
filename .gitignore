@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-e2e
+.env
+.env.*
+!.env.example
+supabase/.branches
+supabase/.temp
+supabase/functions/.env
+test-results
+playwright-report
+*.local
+.DS_Store
+# Backups contain real financial data — never commit them
+*backup*.json
+
+*.tsbuildinfo

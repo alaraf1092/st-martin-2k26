@@ -1,0 +1,21 @@
+# Supabase CLI configuration (used by `supabase start` locally and `supabase functions deploy`).
+project_id = "st-martin-2k26"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[auth]
+site_url = "http://localhost:5173/st-martin-2k26/"
+additional_redirect_urls = ["https://USERNAME.github.io/st-martin-2k26/"]
+enable_signup = true
+
+[auth.email]
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 3600
+
+# The dispatcher authenticates callers itself (a signed-in tour member or the cron secret),
+# so the gateway JWT check is disabled for it.
+[functions.dispatch-notifications]
+verify_jwt = false

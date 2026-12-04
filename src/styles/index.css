@@ -1,0 +1,86 @@
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource/hind-siliguri/400.css';
+@import '@fontsource/hind-siliguri/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 242 232 213;        /* sand */
+    --surface: 251 247 239;   /* sun-bleached paper */
+    --surface-2: 236 225 203;
+    --text: 10 31 51;         /* deep navy */
+    --muted: 92 107 120;
+    --line: 215 196 163;
+    --accent: 26 143 132;     /* lagoon (darkened for contrast on sand) */
+    --pos: 30 125 87;
+    --neg: 196 52 64;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 6 20 31;            /* abyss */
+    --surface: 13 37 57;
+    --surface-2: 19 47 70;
+    --text: 216 245 241;      /* foam */
+    --muted: 140 168 182;
+    --line: 32 63 88;
+    --accent: 43 196 180;
+    --pos: 92 199 154;
+    --neg: 255 138 143;
+    color-scheme: dark;
+  }
+  html { -webkit-tap-highlight-color: transparent; }
+  html[lang='bn'] body { font-family: 'Hind Siliguri', 'Manrope Variable', sans-serif; }
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--text))] font-sans antialiased;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: rgb(43 196 180 / 0.35); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .surface { @apply bg-[rgb(var(--surface))] border border-[rgb(var(--line))]; }
+  .muted { color: rgb(var(--muted)); }
+  .pos { color: rgb(var(--pos)); }
+  .neg { color: rgb(var(--neg)); }
+  .hairline { border-color: rgb(var(--line)); }
+  .money { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+  /* The ferry-ticket: notched sides + perforation, the one bold element of the UI. */
+  .ticket {
+    position: relative;
+    border-radius: 22px;
+    --notch: 13px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 var(--tear, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--tear, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask:
+      radial-gradient(circle var(--notch) at 0 var(--tear, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--tear, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .perforation {
+    background-image: linear-gradient(90deg, currentColor 50%, transparent 0);
+    background-size: 10px 1.5px;
+    background-repeat: repeat-x;
+    height: 1.5px;
+    opacity: 0.35;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--surface-2)) 25%, rgb(var(--line) / 0.6) 50%, rgb(var(--surface-2)) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+}

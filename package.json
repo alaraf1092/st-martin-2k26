@@ -1,0 +1,68 @@
+{
+  "name": "st-martin-2k26",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ST. MARTIN '26 — real-time group tour management & expense tracker (PWA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "lint": "tsc -b --noEmit",
+    "test": "vitest run --project unit",
+    "test:db": "bash scripts/db-local.sh 54329 >/dev/null && DATABASE_URL=postgres://postgres@localhost:54329/stm vitest run --project db",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test && npm run test:db && npm run test:functions && npm run build && npm run test:e2e",
+    "icons": "node scripts/generate-icons.mjs",
+    "vapid": "npx --yes web-push generate-vapid-keys",
+    "test:functions": "NODE_TLS_REJECT_UNAUTHORIZED=0 deno test -A --config supabase/functions/deno.json --unsafely-ignore-certificate-errors=127.0.0.1 supabase/functions/tests/"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/hind-siliguri": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@supabase/supabase-js": "^2.49.1",
+    "@tanstack/react-query": "^5.66.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.18.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^0.474.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.1",
+    "sonner": "^1.7.4",
+    "tailwind-merge": "^2.6.0",
+    "write-excel-file": "^4.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.10.10",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "pg": "^8.13.1",
+    "postcss": "^8.5.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.11",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "5.1.2",
+    "workbox-core": "^7.3.0",
+    "workbox-expiration": "^7.3.0",
+    "workbox-precaching": "^7.3.0",
+    "workbox-routing": "^7.3.0",
+    "workbox-strategies": "^7.3.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "15.0.0"
+    }
+  }
+}
